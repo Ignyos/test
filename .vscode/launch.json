@@ -15,8 +15,9 @@
       "script": "${workspaceFolder}/dev-publish.ps1",
       "args": [
         "-RequiredBranch",
-        "{{DEV_BRANCH}}"
+        "dev"
       ]
     }
   ]
 }
+

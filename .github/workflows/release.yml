@@ -15,4 +15,5 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
         with:
-          body_path: {{RELEASE_NOTES_PATH}}
+          body_path: RELEASE_NOTES.md
+

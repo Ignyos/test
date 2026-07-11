@@ -146,24 +146,24 @@ try {
   Set-Location $repoRoot
 
   $branchName = Invoke-Git -Args @("rev-parse", "--abbrev-ref", "HEAD") -CaptureOutput
-  $isTestRun = $branchName -ne "{{MAIN_BRANCH}}"
+  $isTestRun = $branchName -ne "main"
   if ($branchName -eq "HEAD") {
     $isTestRun = $true
     Write-Warning "Detached HEAD detected. Running in test mode."
   }
 
   if ($isTestRun) {
-    Write-Warning "Branch '$branchName' is not '{{MAIN_BRANCH}}'. This run is test-only; commit, tag, and push are disabled."
+    Write-Warning "Branch '$branchName' is not 'main'. This run is test-only; commit, tag, and push are disabled."
   }
 
-  $releaseNotesPath = Join-Path $repoRoot "{{RELEASE_NOTES_PATH}}"
+  $releaseNotesPath = Join-Path $repoRoot "RELEASE_NOTES.md"
   if (-not (Test-Path -LiteralPath $releaseNotesPath)) {
     if ($WhatIfMode) {
       Write-Host "[WhatIf] Would create missing release notes file: $releaseNotesPath" -ForegroundColor Yellow
     }
     else {
       Set-Content -LiteralPath $releaseNotesPath -Value "" -Encoding UTF8
-      Write-Host "Created missing release notes file: {{RELEASE_NOTES_PATH}}" -ForegroundColor Yellow
+      Write-Host "Created missing release notes file: RELEASE_NOTES.md" -ForegroundColor Yellow
     }
   }
 
@@ -229,18 +229,18 @@ You are updating release notes for this repository.
 
 Use these files:
 - Diff input: $diffFileName
-- Release notes target: {{RELEASE_NOTES_PATH}}
+- Release notes target: RELEASE_NOTES.md
 - Style guide: RELEASE_NOTES_STYLE.md
 
 Instructions:
 1) Read RELEASE_NOTES_STYLE.md and follow it exactly.
 2) Read $diffFileName completely.
-3) Update {{RELEASE_NOTES_PATH}} to reflect only the changes present in the diff.
+3) Update RELEASE_NOTES.md to reflect only the changes present in the diff.
 4) Keep language factual, concise, and user-facing.
 5) Do not invent features or fixes not present in the diff.
-6) Preserve existing formatting conventions in {{RELEASE_NOTES_PATH}}.
-7) Do not preserve previous {{RELEASE_NOTES_PATH}} content, only new content is preserved
-8) Do not output to the console, only update the {{RELEASE_NOTES_PATH}} file
+6) Preserve existing formatting conventions in RELEASE_NOTES.md.
+7) Do not preserve previous RELEASE_NOTES.md content, only new content is preserved
+8) Do not output to the console, only update the RELEASE_NOTES.md file
 "@
 
   if ($WhatIfMode) {
@@ -252,7 +252,7 @@ Instructions:
   }
 
   Write-Host ""
-  Write-Host "Paste the prompt into AI, apply {{RELEASE_NOTES_PATH}} updates, then continue." -ForegroundColor Cyan
+  Write-Host "Paste the prompt into AI, apply RELEASE_NOTES.md updates, then continue." -ForegroundColor Cyan
   Read-Host "Press Enter when release notes are ready"
 
   if ($isTestRun) {
@@ -309,3 +309,4 @@ Instructions:
 finally {
   Pop-Location
 }
+

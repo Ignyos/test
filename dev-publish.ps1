@@ -3,7 +3,7 @@ param(
   [string]$CommitMessage = 'chore: dev publish',
   [switch]$SkipBuild,
   [switch]$NoPush,
-  [string]$RequiredBranch = '{{DEV_BRANCH}}'
+  [string]$RequiredBranch = 'dev'
 )
 
 Set-StrictMode -Version Latest
@@ -125,3 +125,4 @@ try {
 finally {
   Pop-Location
 }
+
