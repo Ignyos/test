@@ -1,0 +1,31 @@
+name: Deploy Dev Site
+
+on:
+  push:
+    branches:
+      - {{DEV_BRANCH}}
+  workflow_dispatch:
+
+jobs:
+  deploy-dev:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate deployment source ({{PUBLISH_DIR}})
+        shell: pwsh
+        run: ./build.ps1
+
+      - name: Set dev CNAME in source output ({{PUBLISH_DIR}}/CNAME)
+        shell: pwsh
+        run: Set-Content -LiteralPath {{PUBLISH_DIR}}/CNAME -Value '{{DEV_CNAME}}' -NoNewline
+
+      - name: Publish source {{PUBLISH_DIR}} to external repo root
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.{{DEV_PAGES_TOKEN_SECRET_NAME}} }}
+          external_repository: ${{ secrets.{{DEV_PAGES_REPO_SECRET_NAME}} }}
+          publish_branch: {{PAGES_PUBLISH_BRANCH}}
+          publish_dir: {{PUBLISH_DIR}}
+          force_orphan: true
