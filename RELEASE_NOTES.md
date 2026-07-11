@@ -1,26 +1,26 @@
-# Release v2026-07-11-19-25
+# Release v2026-07-11-19-33
 
 ## Overview
-This release configures the custom domain for the published site so the deployment resolves to the intended hostname.
+This release simplifies the starter page metadata for the default publish output.
 
 ## New Features
-- **Custom Domain Setup**: Adds a GitHub Pages CNAME configuration for test.ignyos.com so the site can serve from the configured domain.
+- **None**: No new user-facing features are included in this release.
 
 ## Improvements
-- **Publish Configuration**: Improves deployment readiness by including domain mapping in the docs publish output.
+- **Starter Page Metadata**: Updates the default docs page title to a shorter value for a cleaner initial browser tab label.
 
 ## Bug Fixes
 - **None**: No bug fixes are included in this release.
 
 ## Technical Changes
-- Adds docs/CNAME with test.ignyos.com.
+- Updates docs/index.html title from "Hello from KAP" to "Hello".
 
 ## Installation
-- Pull the latest changes and publish the docs output as usual.
+- Pull the latest changes and publish docs as usual.
 
 ## Requirements
-- DNS for test.ignyos.com must point to the GitHub Pages target for this site.
+- No additional requirements are introduced in this release.
 
 ## Documentation
-- See repository deployment documentation and README for publishing workflow details.
+- See repository documentation for the publish workflow and starter content behavior.
 
