@@ -28,4 +28,3 @@ This release standardizes publish workflow naming, adds clearer CI/CD documentat
 
 ## Documentation
 - See CICD_DevOps.md for the consolidated CI/CD, release, two-repo domain, and GitHub setup template.
-
