@@ -1,26 +1,31 @@
-# Release v2026-07-11-19-33
+# Release v2026-08-01-16-59
 
 ## Overview
-This release simplifies the starter page metadata for the default publish output.
+This release standardizes publish workflow naming, adds clearer CI/CD documentation, and introduces a visible developer-environment banner for dev-hosted pages.
 
 ## New Features
-- **None**: No new user-facing features are included in this release.
+- **Dev Environment Banner**: Adds a configurable top-of-page indicator that displays on matching hostnames (for example, test-dev) so visitors can clearly see they are on a developer page.
 
 ## Improvements
-- **Starter Page Metadata**: Updates the default docs page title to a shorter value for a cleaner initial browser tab label.
+- **Run And Debug Profiles**: Adds and aligns three launch options (Build, Publish-live, Publish-dev) for faster local workflow selection.
+- **Publish Workflow Naming**: Renames publish scripts and GitHub Actions workflow files to match live and dev lane terminology for clearer operations.
 
 ## Bug Fixes
-- **None**: No bug fixes are included in this release.
+- **None**: No user-facing defects are fixed in this release.
 
 ## Technical Changes
-- Updates docs/index.html title from "Hello from KAP" to "Hello".
+- Renames script files to Build.ps1, Publish-dev.ps1, and Publish-live.ps1 and updates internal script references.
+- Renames workflow files to Publish-dev.yml and Publish-live.yml and updates workflow display names.
+- Updates dev publish workflow to call Build.ps1.
+- Adds docs/dev-site-banner.js and wires docs/index.html configuration to conditionally render the developer banner.
+- Adds CICD_DevOps.md with release workflow, two-repo domain pattern, GitHub secrets setup, and optional environment-banner guidance.
 
 ## Installation
-- Pull the latest changes and publish docs as usual.
+- Pull the latest changes and use the renamed scripts and workflow files for build and publish operations.
 
 ## Requirements
-- No additional requirements are introduced in this release.
+- GitHub Actions repository secrets DEV_PAGES_TOKEN and DEV_PAGES_REPO must be configured in the main repository for dev-lane publishing.
 
 ## Documentation
-- See repository documentation for the publish workflow and starter content behavior.
+- See CICD_DevOps.md for the consolidated CI/CD, release, two-repo domain, and GitHub setup template.
 
