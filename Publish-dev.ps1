@@ -101,7 +101,7 @@ try {
 
   if (-not $SkipBuild) {
     Write-Host 'Running build script...' -ForegroundColor Cyan
-    & (Join-Path $scriptDir 'build.ps1')
+    & (Join-Path $scriptDir 'Build.ps1')
     if ($LASTEXITCODE -ne 0) {
       throw 'Build failed.'
     }

@@ -122,7 +122,7 @@ function Invoke-BuildScript {
     [switch]$WhatIfMode
   )
 
-  $buildScriptPath = Join-Path $RootPath "build.ps1"
+  $buildScriptPath = Join-Path $RootPath "Build.ps1"
   if (-not (Test-Path -LiteralPath $buildScriptPath)) {
     throw "Required file not found: $buildScriptPath"
   }

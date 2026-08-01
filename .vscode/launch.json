@@ -2,17 +2,24 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Release",
+      "name": "Build",
       "type": "PowerShell",
       "request": "launch",
-      "script": "${workspaceFolder}/release.ps1",
+      "script": "${workspaceFolder}/Build.ps1",
       "args": []
     },
     {
-      "name": "Dev Publish",
+      "name": "Publish-live",
       "type": "PowerShell",
       "request": "launch",
-      "script": "${workspaceFolder}/dev-publish.ps1",
+      "script": "${workspaceFolder}/Publish-live.ps1",
+      "args": []
+    },
+    {
+      "name": "Publish-dev",
+      "type": "PowerShell",
+      "request": "launch",
+      "script": "${workspaceFolder}/Publish-dev.ps1",
       "args": [
         "-RequiredBranch",
         "dev"

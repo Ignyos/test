@@ -1,4 +1,4 @@
-name: Deploy Dev Site
+name: Publish-dev
 
 on:
   push:
@@ -15,7 +15,7 @@ jobs:
 
       - name: Validate deployment source (./docs)
         shell: pwsh
-        run: ./build.ps1
+        run: ./Build.ps1
 
       - name: Set dev CNAME in source output (./docs/CNAME)
         shell: pwsh
