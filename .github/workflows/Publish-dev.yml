@@ -15,11 +15,25 @@ jobs:
 
       - name: Validate deployment source (./docs)
         shell: pwsh
-        run: ./Build.ps1
+        run: |
+          $buildScript = Join-Path $env:GITHUB_WORKSPACE 'Build.ps1'
+          if (-not (Test-Path -LiteralPath $buildScript)) {
+            throw "Required file not found: $buildScript"
+          }
 
-      - name: Set dev CNAME in source output (./docs/CNAME)
+          & $buildScript
+
+      - name: Set dev CNAME in source output (docs/CNAME)
         shell: pwsh
-        run: Set-Content -LiteralPath ./docs/CNAME -Value 'test-dev.ignyos.com' -NoNewline
+        run: |
+          $docsDir = Join-Path $env:GITHUB_WORKSPACE 'docs'
+          $cnamePath = Join-Path $docsDir 'CNAME'
+
+          if (-not (Test-Path -LiteralPath $docsDir)) {
+            throw "Required directory not found: $docsDir"
+          }
+
+          Set-Content -LiteralPath $cnamePath -Value 'test-dev.ignyos.com' -NoNewline -Encoding utf8
 
       - name: Publish source ./docs to external repo root
         uses: peaceiris/actions-gh-pages@v4
@@ -27,6 +41,6 @@ jobs:
           personal_token: ${{ secrets.DEV_PAGES_TOKEN }}
           external_repository: ${{ secrets.DEV_PAGES_REPO }}
           publish_branch: main
-          publish_dir: ./docs
+          publish_dir: ${{ github.workspace }}/docs
           force_orphan: true
 
