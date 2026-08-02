@@ -26,6 +26,18 @@ Provide exactly three Run and Debug options:
   - Runs Publish-dev.ps1.
   - Executes the dev/test publish workflow.
 
+## Developer Scenarios
+Use these common cases to keep the workflow UX obvious:
+- Local iteration: run Build to validate changes without publishing or changing branches.
+- Dev lane publish: run Publish-dev from the dev branch to build, tag, and push to the dev site.
+- Live release prep: run Publish-live from main to create the release path; if run elsewhere, it should clearly say it is test-only.
+
+UX goals for these scenarios:
+- Show the detected branch, target lane, and expected outcome before any changes are made.
+- Make branch mismatch messages say what branch was found and what branch is required.
+- Make test-only release runs explain what was skipped and how to get a real release.
+- Keep the dev-site banner visible so visitors know they are on a non-production page.
+
 ## Two-Repo Domain Pattern
 Use two repositories for clear lane separation:
 - Main repo: production lane.
@@ -101,6 +113,7 @@ Script: Publish-live.ps1
 
 ## DevOps Safeguards
 - Strict mode and stop-on-error in PowerShell scripts.
+- Preflight summary messaging for branch, lane, and expected result.
 - Branch gates:
   - Publish-dev requires configured dev branch.
   - Publish-live allows real publishing only on main.
@@ -138,11 +151,27 @@ Required secrets in the main repo:
 Related workflow behavior:
 - Publish-dev.yml uses DEV_PAGES_TOKEN and DEV_PAGES_REPO when running peaceiris/actions-gh-pages.
 - Publish-live.yml does not currently require custom repository secrets for release creation.
+- For PAT creation steps, see [GITHUB_PAT_SETUP.md](GITHUB_PAT_SETUP.md).
 
 Validation steps after setup:
 1. Trigger Publish-dev from the dev branch or workflow_dispatch.
 2. Confirm docs content is pushed to the external dev-lane repository main branch.
 3. Confirm docs/CNAME in published output matches the dev subdomain.
+
+## Minimum Working Setup
+Keep the example lean by treating these as the only required moving parts:
+- One docs folder with a unique CNAME per repo.
+- Build.ps1 for local validation.
+- Publish-dev.ps1 for dev-lane publishing from dev.
+- Publish-live.ps1 for main-branch release flow.
+- DEV_PAGES_TOKEN and DEV_PAGES_REPO in the main repo Actions secrets.
+- A simple dev-site banner only if you want visible non-production labeling.
+
+Quick verification checklist:
+- Build runs locally without publishing.
+- Publish-dev is blocked unless the branch is dev.
+- Publish-live is test-only unless the branch is main.
+- Dev pages show the banner and the correct CNAME domain.
 
 ## Environment Banner Pattern (Optional)
 Use a lightweight client-side banner so visitors can immediately recognize non-production environments.
