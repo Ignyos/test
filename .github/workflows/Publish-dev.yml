@@ -16,9 +16,14 @@ jobs:
       - name: Validate deployment source (./docs)
         shell: pwsh
         run: |
-          $buildScript = Join-Path $env:GITHUB_WORKSPACE 'Build.ps1'
-          if (-not (Test-Path -LiteralPath $buildScript)) {
-            throw "Required file not found: $buildScript"
+          $buildScriptCandidates = @(
+            (Join-Path $env:GITHUB_WORKSPACE 'Build.ps1'),
+            (Join-Path $env:GITHUB_WORKSPACE 'build.ps1')
+          )
+          $buildScript = $buildScriptCandidates | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
+
+          if (-not $buildScript) {
+            throw "Required build script not found. Checked: $($buildScriptCandidates -join ', ')"
           }
 
           & $buildScript
